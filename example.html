@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant Popup - Example</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        header h1 { font-size: 3em; margin-bottom: 10px; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { font-size: 2em; color: #667eea; margin-bottom: 20px; }
+        .section p { font-size: 1.1em; margin-bottom: 15px; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: #f8f9fa; padding: 20px; border-radius: 10px; }
+        .card h3 { margin-bottom: 10px; color: #764ba2; }
+        code { background: #f1f3f5; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖 Assistant Popup</h1>
+        <p>AI-Powered RAG Chatbot Widget</p>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>Welcome to the Demo</h2>
+            <p>This page demonstrates the embeddable Assistant Popup widget. Look for the chat button in the bottom-right corner!</p>
+            <p>The assistant uses Retrieval-Augmented Generation (RAG) to answer questions based on uploaded documents.</p>
+        </div>
+
+        <div class="section">
+            <h2>Key Features</h2>
+            <div class="features">
+                <div class="card">
+                    <h3>📚 Knowledge Base</h3>
+                    <p>Upload PDFs, images, and text. The assistant understands and references your content.</p>
+                </div>
+                <div class="card">
+                    <h3>🔍 Smart Search</h3>
+                    <p>Vector embeddings and semantic search find the most relevant information.</p>
+                </div>
+                <div class="card">
+                    <h3>🎨 Configurable</h3>
+                    <p>Set name, system prompt, temperature, and provider per assistant.</p>
+                </div>
+                <div class="card">
+                    <h3>🚀 Easy Embed</h3>
+                    <p>Add to any site with a single <code>&lt;script&gt;</code> tag.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Try It Now</h2>
+            <p>Click the chat button below to interact with the assistant. Ask questions like:</p>
+            <ul style="margin-left: 40px; margin-top: 15px;">
+                <li>What features does this widget have?</li>
+                <li>How do I integrate this?</li>
+                <li>What LLM providers are supported?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Widget Integration -->
+    <script src="./widget/assistant.js"></script>
+    <script>
+        // Note: Replace 'YOUR-ASSISTANT-ID' with actual assistant ID from POST /assistants
+        // Create assistant first: curl -X POST http://localhost:8000/assistants -H "x-api-key: dev-local-key" -H "Content-Type: application/json" -d '{"name":"Demo","provider":"google"}'
+        
+        AssistantWidget.init({
+            apiBase: 'http://localhost:8000',
+            apiKey: 'dev-local-key',
+            assistantId: 'YOUR-ASSISTANT-ID'  // Replace with real ID
+        });
+    </script>
+</body>
+</html>

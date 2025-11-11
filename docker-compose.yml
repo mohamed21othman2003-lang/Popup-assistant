@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: assistant-popup
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: "*"
+      VECTOR_DB: chroma
+      CHROMA_DIR: /app/.chroma
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OCR_ENABLE: "true"
+      ASSISTANT_API_KEY: ${ASSISTANT_API_KEY:-dev-local-key}
+      DATA_DIR: /app/data
+      DB_PATH: /app/data/assistant.db
+    volumes:
+      - ./server/data:/app/data
+      - ./server/.chroma:/app/.chroma
+    restart: unless-stopped
